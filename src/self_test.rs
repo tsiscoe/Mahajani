@@ -382,7 +382,7 @@ mod tests {
     use crate::keygen::RSA_KEY_BITS;
     use base64::Engine;
     use base64::engine::general_purpose::STANDARD as BASE64;
-    use rsa::RsaPrivateKey;
+    use rsa::PrivateKey;
     use rsa::pkcs1v15::SigningKey;
     use rsa::signature::{Keypair, RandomizedSigner, SignatureEncoding};
     use rsa::traits::PublicKeyParts;
@@ -435,8 +435,8 @@ mod tests {
         let _ = fs::remove_dir_all(&keys_dir);
         let auth_mgr = AuthManager::new(&keys_dir);
 
-        let mut rng = rand::thread_rng();
-        let legacy_priv = RsaPrivateKey::new(&mut rng, 1024).unwrap();
+        let mut rng = rand::rng();
+        let legacy_priv = PrivateKey::new(&mut rng, 1024).unwrap();
         let legacy_signing = SigningKey::<Sha256>::new(legacy_priv);
         let legacy_verifying = legacy_signing.verifying_key();
 

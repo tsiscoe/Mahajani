@@ -1,6 +1,6 @@
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
-use rsa::RsaPrivateKey;
+use rsa::PrivateKey;
 use rsa::pkcs1v15::{SigningKey, VerifyingKey};
 use rsa::signature::{Keypair, RandomizedSigner, SignatureEncoding};
 use sha2::Sha256;
@@ -17,9 +17,9 @@ pub struct KeyPair2048 {
 impl KeyPair2048 {
     /// Generate a 2048-bit RSA key pair (minimum NIST/OpenPGP security floor)
     pub fn generate() -> Self {
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let private_key =
-            RsaPrivateKey::new(&mut rng, RSA_KEY_BITS).expect("RSA-2048 generation failed");
+            PrivateKey::new(&mut rng, RSA_KEY_BITS).expect("RSA-2048 generation failed");
         let signing_key = SigningKey::<Sha256>::new(private_key);
         let verifying_key = signing_key.verifying_key();
 
@@ -31,7 +31,7 @@ impl KeyPair2048 {
 
     /// Sign challenge nonce and return base64 signature
     pub fn sign_challenge(&self, challenge: &str) -> String {
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let signature = self
             .signing_key
             .sign_with_rng(&mut rng, challenge.as_bytes());

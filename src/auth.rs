@@ -1,7 +1,7 @@
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use pgp::composed::{CleartextSignedMessage, Deserializable, SignedPublicKey};
-use rand::RngCore;
+use rand::Rng;
 use rsa::pkcs1v15::VerifyingKey;
 use rsa::signature::Verifier;
 use rsa::traits::PublicKeyParts;
@@ -196,7 +196,7 @@ impl AuthManager {
     /// Generate and register a bounded cryptographic challenge nonce for a session (`SEC-06`)
     pub fn issue_challenge(&self, session_id: &str) -> String {
         let mut bytes = [0u8; 16];
-        rand::thread_rng().fill_bytes(&mut bytes);
+        rand::rng().fill_bytes(&mut bytes);
         let challenge = format!("speakeasy-nonce-{}", hex::encode(bytes));
         let now = Instant::now();
 
