@@ -9,7 +9,7 @@ readme = "README.md"
 repository = "https://github.com/tsiscoe/mahajani"
 
 [dependencies]
-pgp = "0.21.1"
+pgp = "0.22.0"
 rsa = { version = "0.10", features = ["pkcs1v15"] }
 sha2 = "0.11"
 base64 = "0.23"
